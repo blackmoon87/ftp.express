@@ -1,0 +1,10 @@
+.vscode/**
+typings/**
+test/**
+.gitignore
+.vscodeignore
+jsconfig.json
+vsc-extension-quickstart.md
+**/*.map
+**/*.ts
+CHANGELOG.md

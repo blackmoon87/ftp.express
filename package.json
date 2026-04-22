@@ -1,0 +1,111 @@
+{
+  "name": "ftp-express",
+  "displayName": "FTP Express",
+  "description": "Fast, secure FTP/SFTP/SCP sync for VS Code — by Blackmoon",
+  "version": "0.4.2",
+  "publisher": "BlackMoon",
+  "author": {
+    "name": "Blackmoon",
+    "email": "blackmoon@mail.com"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "bugs": {
+    "url": "https://github.com/blackmoon87/ftp.express/issues",
+    "email": "blackmoon@mail.com"
+  },
+  "homepage": "https://github.com/blackmoon87/ftp.express#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blackmoon87/ftp.express.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "icon.png",
+  "activationEvents": [
+    "onCommand:extension.ftpsyncinit",
+    "onCommand:extension.ftpsyncsettings",
+    "onCommand:extension.ftpsyncupload",
+    "onCommand:extension.ftpsyncdownload",
+    "onCommand:extension.ftpsynccommit",
+    "onCommand:extension.ftpsyncsingle",
+    "onCommand:extension.ftpsyncuploadselected",
+    "onCommand:extension.ftpsyncdownloadselected",
+    "workspaceContains:.vscode/ftp-sync.json"
+  ],
+  "main": "./extension",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.ftpsyncinit",
+        "title": "FTP Express: Init"
+      },
+      {
+        "command": "extension.ftpsyncsettings",
+        "title": "FTP Express: Settings ⚡"
+      },
+      {
+        "command": "extension.ftpsyncupload",
+        "title": "FTP Express: Sync Local → Remote"
+      },
+      {
+        "command": "extension.ftpsyncdownload",
+        "title": "FTP Express: Sync Remote → Local"
+      },
+      {
+        "command": "extension.ftpsynccommit",
+        "title": "FTP Express: Commit"
+      },
+      {
+        "command": "extension.ftpsyncsingle",
+        "title": "FTP Express: Sync Current File"
+      },
+      {
+        "command": "extension.ftpsyncuploadselected",
+        "title": "FTP Express: Upload File"
+      },
+      {
+        "command": "extension.ftpsyncdownloadselected",
+        "title": "FTP Express: Download File"
+      },
+      {
+        "command": "extension.ftpsynclistselected",
+        "title": "FTP Express: Browse Remote..."
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "extension.ftpsyncsettings",
+          "group": "extension"
+        },
+        {
+          "command": "extension.ftpsyncuploadselected",
+          "group": "extension",
+          "when": "!explorerResourceIsFolder"
+        },
+        {
+          "command": "extension.ftpsyncdownloadselected",
+          "group": "extension",
+          "when": "!explorerResourceIsFolder"
+        },
+        {
+          "command": "extension.ftpsynclistselected",
+          "group": "extension",
+          "when": "!explorerResourceIsFolder"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "fs-walk": "^0.0.2",
+    "ftp": "^0.3.10",
+    "lodash": "^4.18.1",
+    "mkdirp": "^3.0.1",
+    "ssh2": "^1.17.0",
+    "stat-mode": "^1.0.0",
+    "upath": "^3.0.7"
+  }
+}
