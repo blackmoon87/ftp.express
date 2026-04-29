@@ -2,8 +2,9 @@
   "name": "ftp-express",
   "displayName": "FTP Express",
   "description": "Fast, secure FTP/SFTP/SCP sync for VS Code — by Blackmoon",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "publisher": "BlackMoon",
+  "license": "MIT",
   "author": {
     "name": "Blackmoon",
     "email": "blackmoon@mail.com"
